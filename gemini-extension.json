@@ -1,0 +1,10 @@
+{
+  "name": "dpa",
+  "description": "Matches buyers to published down payment assistance programs by state. Data only, no lending advice.",
+  "version": "1.0.0",
+  "mcpServers": {
+    "dpa": {
+      "httpUrl": "https://dpa-mcp.jzeichner.workers.dev/mcp"
+    }
+  }
+}
