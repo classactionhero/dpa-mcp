@@ -1,0 +1,20 @@
+{
+ "checked_at": "2026-12-30T15:06:34.173350+00:00",
+ "programs": 84,
+ "states": 50,
+ "jurisdictions_including_national": 51,
+ "unique_source_urls": 9,
+ "urls_ok": 9,
+ "urls_failed": {},
+ "url_status": {
+  "https://dpafinder.org/": 200,
+  "https://dpafinder.org/states/ca/": 200,
+  "https://dpafinder.org/states/co/": 200,
+  "https://dpafinder.org/states/dc/": 200,
+  "https://dpafinder.org/states/fl/": 200,
+  "https://dpafinder.org/states/ny/": 200,
+  "https://dpafinder.org/states/tx/": 200,
+  "https://fthbpros.com/down-payment-assistance/": 200,
+  "https://simplifiedloancalc.com/down-payment-assistance-by-state.html": 200
+ }
+}
