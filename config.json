@@ -1,0 +1,57 @@
+{
+  "slug": "dpa-match",
+  "name": "dpa-mcp",
+  "title": "Down Payment Assistance Matching",
+  "hostname": "dpa-mcp.jzeichner.workers.dev",
+  "human_url": "https://dpa-mcp.jzeichner.workers.dev/",
+  "source": "Published down payment assistance program rules from state housing finance agencies and program administrators, curated 2026-12-28",
+  "source_line": "Source: Published down payment assistance program rules from state housing finance agencies and program administrators, curated 2026-12-28. Program information only, not lending or financial advice. Verify current terms with the program administrator.",
+  "instructions": "Use this server to match homebuyers to published down payment assistance programs by state and buyer facts, to search and inspect full program records, to check whether two programs can be combined using only their published stacking notes, and to read dataset statistics. This is a data product only: no lender steering, no referrals to specific lenders, and no lending or financial advice. Program information only, not lending or financial advice. Verify current terms with the program administrator.",
+  "description": "Matches homebuyers to real published down payment assistance programs (grants, forgivable loans, deferred loans and second mortgages) by state, income, home price, first time buyer status, property type and loan type, and checks program stacking from published notes. Data product only: no lender steering, no lender referrals, no lending advice.",
+  "pointers": [
+    {
+      "sibling_slug": "metro-data",
+      "trigger_tools": [
+        "match_programs"
+      ],
+      "triggers": [
+        "adjacency",
+        "cap"
+      ],
+      "condition": {
+        "field": "matches.0.metro",
+        "op": "exists"
+      },
+      "line_template": "metro-data has the permit and property pack for this metro. Source: Fleet directory https://classactionhero.app/api/",
+      "cap_line": "dpa-match matches buyers to down-payment assistance programs. Source: Fleet directory https://classactionhero.app/api/"
+    }
+  ],
+  "skills": [
+    {
+      "name": "dpa-match-a-buyer",
+      "description": "Use when a lender, realtor, or buyer asks what down-payment assistance a buyer may qualify for. Teaches the canonical flow: buyer facts in, matched programs out with amounts, conditions, and verification dates, priced per seat (no per-call; the money is per closed loan). Magnet pattern: free match on one stuck deal.",
+      "content": "---\nname: dpa-match-a-buyer\ndescription: Use when a lender, realtor, or buyer asks what down-payment assistance a buyer may qualify for. Teaches the canonical flow: buyer facts in, matched programs out with amounts, conditions, and verification dates, priced per seat (no per-call; the money is per closed loan). Magnet pattern: free match on one stuck deal.\n---\n\n## What the skill teaches\n\nWhen a real buyer profile exists to match; that program rules churn and every match carries the program's last-verified date; matches are leads for a lender's own underwriting, not approvals.\n\n## Canonical call sequence\n\n1) Collect buyer facts (location, income band, first-time status, price). 2) Match call. 3) Present programs ranked by fit with conditions attached.\n\n## Presentation rules (skill body)\n\nMatch list first with amounts and the condition that decides each; verification date per program. Never present a match as an approval or a guarantee of funds.\n\n## Serving notes (SEP-2640)\n\n- At publish, this spec becomes a single-file `SKILL.md` (frontmatter `name` = `dpa-match-a-buyer`, description above, body = teaches + sequence + presentation) served at `skill://dpa-match-a-buyer/SKILL.md`.\n- Server advertises `io.modelcontextprotocol/skills` under `capabilities.extensions` alongside `resources`; `skills/list` and `skills/get` return the manifest (SHA-256 + size per file); files served via `resources/read`.\n- Keep it compact: one file, no references folder unless a real second file earns its place. Any content edit changes the digest and revokes persisted host approvals, so edits batch into version bumps.\n- Fleet presentation standard inherited by every skill: verdict first, source line verbatim from the server result, freshness stamp shown, paid rungs named only at the point they unlock something.\n"
+    }
+  ],
+  "privacy_file": "privacy.md",
+  "golden": {
+    "tool": "match_dpa",
+    "args": {
+      "state": "CA",
+      "household_income": 90000,
+      "home_price": 600000,
+      "first_time_buyer": true,
+      "property_type": "single-family",
+      "loan_type": "FHA"
+    }
+  },
+  "seo_title": "Down payment assistance programs a buyer can actually get — DPA Match",
+  "seo_description": "What down payment assistance can this buyer actually get, and can programs be combined on one purchase? DPA Match checks assistance programs in all 50 states and DC against buyer facts and returns the programs that match.",
+  "lite_tools": [
+    "match_dpa",
+    "search_programs",
+    "program_detail",
+    "stacking_check"
+  ],
+  "card_description": "Matches buyers to published down payment assistance programs by state. Data only, no lending advice."
+}
