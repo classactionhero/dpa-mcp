@@ -1,0 +1,6 @@
+{
+  "name": "dpa",
+  "version": "1.0.0",
+  "description": "Matches buyers to published down payment assistance programs by state. Data only, no lending advice.",
+  "mcpServers": "./mcp.json"
+}
