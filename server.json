@@ -1,16 +1,16 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Find which down-payment assistance programs a buyer actually qualifies for, by state and program rules. Data only, no lending advice.",
   "name": "app.classactionhero/dpa-match",
-  "description": "Matches buyers to published down payment assistance programs by state. Data only, no lending advice.",
-  "title": "Down Payment Assistance Matching",
-  "version": "1.0.1",
-  "websiteUrl": "https://dpa-mcp.jzeichner.workers.dev/",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://dpa-mcp.jzeichner.workers.dev/mcp"
     }
   ],
+  "title": "Down Payment Assistance Matching",
+  "version": "1.0.2",
+  "websiteUrl": "https://dpa-mcp.jzeichner.workers.dev/",
   "repository": {
     "url": "https://github.com/classactionhero/dpa-mcp",
     "source": "github"
