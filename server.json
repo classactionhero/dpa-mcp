@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "description": "Find which down-payment assistance programs a buyer actually qualifies for, by state and program rules. Data only, no lending advice.",
+  "description": "Find down-payment assistance programs a buyer qualifies for, by state and program rules. Data only.",
   "name": "app.classactionhero/dpa-match",
   "remotes": [
     {
